@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="人工智能应用课程学习笔记：从提示工程、RAG、Agent 到评估与工程化，附作业报告和可运行 RAG 演示。"
+    />
+    <meta name="theme-color" content="#0d2b25" />
+    <meta property="og:title" content="人工智能应用学习笔记" />
+    <meta
+      property="og:description"
+      content="一份从概念到落地的 AI 应用课程学习项目，包含知识地图、核心章节、作业报告与 RAG 实验。"
+    />
+    <meta property="og:type" content="website" />
+    <title>人工智能应用学习笔记 · Applied AI Notes</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="返回首页">
+          <span class="brand-mark">AI</span>
+          <span class="brand-copy">
+            <strong>应用学习笔记</strong>
+            <small>APPLIED AI NOTES</small>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="打开导航"
+        >
+          <span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="#map">学习地图</a>
+          <a href="#chapters">核心章节</a>
+          <a href="#project">项目成果</a>
+          <a href="#case">案例分析</a>
+          <a
+            class="nav-github"
+            href="https://github.com/YWK200476/ai-application-learning-notes"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="orb orb-one" aria-hidden="true"></div>
+        <div class="orb orb-two" aria-hidden="true"></div>
+
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              COURSE PROJECT · 2026
+            </p>
+            <h1>
+              把 AI 应用
+              <span class="hero-accent">从概念学到落地</span>
+            </h1>
+            <p class="hero-lead">
+              一份围绕真实问题组织的学习项目：理解模型能力，设计提示词，接入知识库，
+              让 Agent 安全地使用工具，并用评估和工程化把原型变成可靠产品。
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#map">
+                开始学习
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                class="button button-ghost"
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/homework/作业报告.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                查看作业报告
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <dl class="hero-stats" aria-label="项目数据">
+              <div>
+                <dt>07</dt>
+                <dd>核心章节</dd>
+              </div>
+              <div>
+                <dt>01</dt>
+                <dd>完整案例</dd>
+              </div>
+              <div>
+                <dt>01</dt>
+                <dd>可运行演示</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-board" aria-label="AI 应用系统架构示意">
+            <div class="board-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span>course-assistant / architecture</span>
+              <span class="status-pill">LIVE</span>
+            </div>
+
+            <div class="board-body">
+              <div class="flow-row">
+                <div class="flow-node">
+                  <span class="node-icon">Q</span>
+                  <strong>用户问题</strong>
+                  <small>student query</small>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node flow-node-accent">
+                  <span class="node-icon">⌁</span>
+                  <strong>检索增强</strong>
+                  <small>hybrid retrieval</small>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="node-icon">LLM</span>
+                  <strong>生成回答</strong>
+                  <small>grounded output</small>
+                </div>
+              </div>
+
+              <div class="board-divider"></div>
+
+              <div class="board-log">
+                <p><span class="log-key">retrieval</span> 4 relevant chunks</p>
+                <p><span class="log-key">citation</span> doc2-chunk1 ✓</p>
+                <p><span class="log-key">safety</span> permission filter ✓</p>
+                <p class="log-highlight">
+                  <span class="log-key">answer</span> 已找到课程要求，并附原文出处。
+                </p>
+              </div>
+
+              <div class="board-footer">
+                <span>grounded</span>
+                <span>traceable</span>
+                <span>guarded</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-map" id="map">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-kicker">LEARNING PATH</p>
+              <h2>从问题出发，走完一条完整的应用链路</h2>
+            </div>
+            <p>
+              不把 AI 应用理解为一次模型调用，而是把数据、模型、流程、评估和运维放在同一张图上。
+            </p>
+          </div>
+
+          <div class="path-grid">
+            <article class="path-card reveal">
+              <span class="path-number">01</span>
+              <div class="path-icon" aria-hidden="true">◎</div>
+              <h3>定义问题</h3>
+              <p>明确用户、场景、任务和成功指标，先判断 AI 是否真的适合。</p>
+              <span class="path-tag">PRODUCT THINKING</span>
+            </article>
+            <article class="path-card reveal">
+              <span class="path-number">02</span>
+              <div class="path-icon" aria-hidden="true">⌘</div>
+              <h3>模型与提示</h3>
+              <p>把提示词当作任务接口：目标、输入、步骤、格式和边界缺一不可。</p>
+              <span class="path-tag">PROMPT ENGINEERING</span>
+            </article>
+            <article class="path-card reveal">
+              <span class="path-number">03</span>
+              <div class="path-icon" aria-hidden="true">⌁</div>
+              <h3>RAG 与 Agent</h3>
+              <p>让模型查资料、用工具、分步骤完成任务，同时限制权限和循环。</p>
+              <span class="path-tag">RETRIEVAL + AGENTS</span>
+            </article>
+            <article class="path-card reveal">
+              <span class="path-number">04</span>
+              <div class="path-icon" aria-hidden="true">↗</div>
+              <h3>评估与上线</h3>
+              <p>用评估集、延迟、成本、监控和降级策略判断系统是否真正可靠。</p>
+              <span class="path-tag">SHIP WITH EVIDENCE</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-chapters" id="chapters">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-kicker">CORE CHAPTERS</p>
+              <h2>七章笔记，建立一套可复用的方法</h2>
+            </div>
+            <p>每章都包含核心概念、工程取舍、常见问题和课堂记录位置。</p>
+          </div>
+
+          <div class="filter-row reveal" role="group" aria-label="章节筛选">
+            <button class="filter-button is-active" type="button" data-filter="all">
+              全部
+            </button>
+            <button class="filter-button" type="button" data-filter="foundation">
+              基础
+            </button>
+            <button class="filter-button" type="button" data-filter="technology">
+              技术
+            </button>
+            <button class="filter-button" type="button" data-filter="engineering">
+              工程
+            </button>
+            <button class="filter-button" type="button" data-filter="case">
+              案例
+            </button>
+          </div>
+
+          <div class="chapter-grid" id="chapter-grid">
+            <article class="chapter-card reveal" data-category="foundation">
+              <div class="chapter-top">
+                <span class="chapter-index">01</span>
+                <span class="chapter-label">FOUNDATION</span>
+              </div>
+              <h3>AI 应用全景与开发流程</h3>
+              <p>理解 AI 应用的组成、开发流程和产品思维，先找到正确的问题。</p>
+              <a
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/docs/01-AI应用全景与开发流程.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                阅读笔记 <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="chapter-card reveal" data-category="foundation">
+              <div class="chapter-top">
+                <span class="chapter-index">02</span>
+                <span class="chapter-label">FOUNDATION</span>
+              </div>
+              <h3>大模型与提示工程</h3>
+              <p>从 token、上下文和采样参数出发，写出稳定、可评估的任务接口。</p>
+              <a
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/docs/02-大模型与提示工程.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                阅读笔记 <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="chapter-card reveal" data-category="technology">
+              <div class="chapter-top">
+                <span class="chapter-index">03</span>
+                <span class="chapter-label">TECHNOLOGY</span>
+              </div>
+              <h3>RAG 检索增强生成</h3>
+              <p>把外部知识变成可检索、可引用、可更新的上下文，而不是让模型猜。</p>
+              <a
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/docs/03-RAG检索增强生成.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                阅读笔记 <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="chapter-card reveal" data-category="technology">
+              <div class="chapter-top">
+                <span class="chapter-index">04</span>
+                <span class="chapter-label">TECHNOLOGY</span>
+              </div>
+              <h3>AI Agent 与工具调用</h3>
+              <p>用规划、工具、记忆和终止条件完成任务，同时守住权限边界。</p>
+              <a
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/docs/04-AI-Agent与工具调用.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                阅读笔记 <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="chapter-card reveal" data-category="engineering">
+              <div class="chapter-top">
+                <span class="chapter-index">05</span>
+                <span class="chapter-label">ENGINEERING</span>
+              </div>
+              <h3>模型评估与安全合规</h3>
+              <p>建立覆盖边界、拒答和提示注入的评估集，用证据而不是感觉判断。</p>
+              <a
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/docs/05-模型评估与安全合规.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                阅读笔记 <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="chapter-card reveal" data-category="engineering">
+              <div class="chapter-top">
+                <span class="chapter-index">06</span>
+                <span class="chapter-label">ENGINEERING</span>
+              </div>
+              <h3>应用工程化与部署</h3>
+              <p>优化延迟与成本，补齐缓存、降级、日志、版本管理和发布流程。</p>
+              <a
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/docs/06-应用工程化与部署.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                阅读笔记 <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="chapter-card chapter-card-wide reveal" data-category="case">
+              <div class="chapter-top">
+                <span class="chapter-index">07</span>
+                <span class="chapter-label">CASE STUDY</span>
+              </div>
+              <h3>课堂记录与校园问答案例</h3>
+              <p>
+                把知识主线落到一个真实场景：课程资料分散、通知频繁更新、答案必须可追溯。
+                用权限过滤、混合检索、引用校验和版本管理完成闭环。
+              </p>
+              <a
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/docs/07-课堂记录与案例分析.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                查看案例 <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-project" id="project">
+        <div class="container">
+          <div class="project-grid">
+            <div class="project-copy reveal">
+              <p class="section-kicker">PROJECT OUTPUT</p>
+              <h2>不止是笔记，也是一份可以提交的作业</h2>
+              <p>
+                作业报告把课程知识、案例设计和实验结果组织成完整论证，包含摘要、知识体系、
+                技术分析、实验记录、风险讨论和参考资料。
+              </p>
+              <ul class="check-list">
+                <li>七章学习笔记，覆盖从基础到部署</li>
+                <li>校园课程问答助手完整案例</li>
+                <li>无需 API Key 的离线 RAG 演示</li>
+                <li>提交前检查清单与评分标准</li>
+              </ul>
+              <a
+                class="button button-dark"
+                href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/homework/作业报告.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                打开完整作业报告
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="terminal-card reveal" aria-label="RAG 演示输出">
+              <div class="terminal-head">
+                <span>examples/rag_demo.py</span>
+                <span class="terminal-status">PYTHON 3.12</span>
+              </div>
+              <pre><code><span class="code-muted">$</span> python examples/rag_demo.py
+
+<span class="code-muted">知识库共 4 篇文档，切分为 8 个片段。</span>
+
+<span class="code-query">问题：</span>RAG 包含哪些阶段？
+
+<span class="code-key">1.</span> RAG 的离线阶段包括文档解析、清洗、分块、
+   向量化和入库。
+<span class="code-key">2.</span> 在线阶段包括问题理解、检索、重排序、
+   上下文组装、大模型生成和引用校验。
+
+<span class="code-cite">[来源 1] RAG 基本流程 / doc2-chunk1</span>
+
+<span class="code-muted">问题：</span>今天食堂几点开门？
+<span class="code-warn">根据现有资料无法确定。</span></code></pre>
+              <div class="terminal-footer">
+                <span><i class="dot dot-green"></i> grounded output</span>
+                <span><i class="dot dot-blue"></i> citation ready</span>
+                <span><i class="dot dot-yellow"></i> refusal enabled</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-case" id="case">
+        <div class="container">
+          <div class="section-heading section-heading-light reveal">
+            <div>
+              <p class="section-kicker">CASE STUDY</p>
+              <h2>校园课程资料问答助手</h2>
+            </div>
+            <p>
+              目标不是让模型“看起来懂课程”，而是让每个答案都能找到原文依据，并在资料不足时明确说不知道。
+            </p>
+          </div>
+
+          <div class="case-flow reveal" aria-label="案例系统流程">
+            <div class="case-step">
+              <span>01</span>
+              <strong>文档入库</strong>
+              <small>解析 · 清洗 · 分块</small>
+            </div>
+            <div class="case-arrow" aria-hidden="true">→</div>
+            <div class="case-step">
+              <span>02</span>
+              <strong>混合检索</strong>
+              <small>向量 · 关键词 · 重排</small>
+            </div>
+            <div class="case-arrow" aria-hidden="true">→</div>
+            <div class="case-step">
+              <span>03</span>
+              <strong>受控生成</strong>
+              <small>只基于资料回答</small>
+            </div>
+            <div class="case-arrow" aria-hidden="true">→</div>
+            <div class="case-step">
+              <span>04</span>
+              <strong>引用校验</strong>
+              <small>来源 · 权限 · 安全</small>
+            </div>
+          </div>
+
+          <div class="case-notes">
+            <article class="case-note reveal">
+              <span class="case-note-index">A</span>
+              <h3>检索质量优先</h3>
+              <p>正确片段没有进入上下文，再强的模型也无法可靠回答。先查召回，再看生成。</p>
+            </article>
+            <article class="case-note reveal">
+              <span class="case-note-index">B</span>
+              <h3>权限必须在代码层</h3>
+              <p>用户能看什么，应在检索前过滤，而不是交给一句“不要泄露”的提示词。</p>
+            </article>
+            <article class="case-note reveal">
+              <span class="case-note-index">C</span>
+              <h3>允许明确拒答</h3>
+              <p>“根据现有资料无法确定”是系统能力，而不是失败；它能显著降低幻觉风险。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-submit">
+        <div class="container submit-card reveal">
+          <div>
+            <p class="section-kicker">READY TO SUBMIT</p>
+            <h2>提交前，补上你的课程信息</h2>
+            <p>
+              在 README 和作业报告开头填写姓名、学号、班级、任课教师和提交日期；
+              再把课堂日志中的具体案例补充完整。
+            </p>
+          </div>
+          <div class="submit-actions">
+            <a
+              class="button button-primary"
+              href="https://github.com/YWK200476/ai-application-learning-notes/blob/main/homework/作业报告.md"
+              target="_blank"
+              rel="noreferrer"
+            >
+              前往作业报告
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="text-link"
+              href="https://github.com/YWK200476/ai-application-learning-notes"
+              target="_blank"
+              rel="noreferrer"
+            >
+              浏览完整仓库 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark brand-mark-small">AI</span>
+          <div>
+            <strong>人工智能应用学习笔记</strong>
+            <span>Applied AI Notes · 2026</span>
+          </div>
+        </div>
+        <p>课程学习项目 · MIT License · 用证据把想法做成系统</p>
+        <a
+          href="https://github.com/YWK200476/ai-application-learning-notes"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
